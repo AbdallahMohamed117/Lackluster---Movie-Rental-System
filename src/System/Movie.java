@@ -1,6 +1,5 @@
 package System;
-
-class Movie {
+public class Movie {
     int movieId;
     String movieName;
     boolean rented;
@@ -42,5 +41,10 @@ class Movie {
 
     public int getMovieId() {
         return movieId;
+    }
+
+    public void printMovie() {
+        System.out.printf("%-5d | %-20s | %-6b | $%.2f%n",
+                movieId, movieName, rented, price);
     }
 }
