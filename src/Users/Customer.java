@@ -24,15 +24,11 @@ public class Customer {
     }
 
     public boolean returnMovieID(int id) {
-        if(moviesID.contains(id))
-            return system.returnMovieID(id);
-        return false;
+        return system.returnMovieID(id);
     }
 
     public boolean returnMovieName(String n) {
-        if(moviesName.contains(n))
-            return system.returnMovieName(n);
-        return false;
+        return system.returnMovieName(n);
     }
 
     public void printMovies() {
