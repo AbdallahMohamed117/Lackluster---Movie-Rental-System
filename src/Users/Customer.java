@@ -16,20 +16,35 @@ public class Customer {
     }
 
     public boolean rentMovie(Integer id) {
-        return system.rentMovieID(id);
+        if (system.rentMovieID(id)) {
+            moviesID.add(id);
+            return true;
+        }
+        return false;
     }
 
     public boolean rentMovieName(String n) {
-        return system.rentMovieName(n);
+        if (system.rentMovieName(n)) {
+            moviesName.add(n);
+            return true;
+        }
+        return false;
     }
 
-    public boolean returnMovieID(int id) {
-        return system.returnMovieID(id);
+    public boolean returnMovieID(Integer id) {
+        if(system.returnMovieID(id)) {
+            moviesID.remove(id);
+            return true;
+        }
+        return false;
     }
 
     public boolean returnMovieName(String n) {
-        return system.returnMovieName(n);
-    }
+        if(system.returnMovieName(n)) {
+            moviesName.remove(id);
+            return true;
+        }
+        return false;    }
 
     public void printMovies() {
         System.out.printf("%-5s | %-20s | %-5s | %.2s%n",
