@@ -18,6 +18,7 @@ public class Customer {
     public boolean rentMovie(Integer id) {
         if (system.rentMovieID(id)) {
             moviesID.add(id);
+            moviesName.add(system.getMovieByID(id).getMovieName());
             return true;
         }
         return false;
@@ -26,6 +27,7 @@ public class Customer {
     public boolean rentMovieName(String n) {
         if (system.rentMovieName(n)) {
             moviesName.add(n);
+            moviesID.add(system.getMovieByName(n).getMovieId());
             return true;
         }
         return false;
@@ -34,6 +36,7 @@ public class Customer {
     public boolean returnMovieID(Integer id) {
         if(system.returnMovieID(id)) {
             moviesID.remove(id);
+            moviesName.remove(system.getMovieByID(id).getMovieName());
             return true;
         }
         return false;
@@ -41,7 +44,8 @@ public class Customer {
 
     public boolean returnMovieName(String n) {
         if(system.returnMovieName(n)) {
-            moviesName.remove(id);
+            moviesName.remove(n);
+            moviesID.remove(system.getMovieByName(n).getMovieId());
             return true;
         }
         return false;    }
